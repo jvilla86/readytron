@@ -23,6 +23,10 @@ Bitácora personal en formato PWA (Progressive Web App) para registrar película
     └── icon-512-maskable.png   # Icono adaptativo con margen seguro (512×512)
 ```
 
+## Instalar app en android o iOS
+1. Abre desde Chrome la url https://jvilla86.github.io/readytron
+2. Ve a opciones en tu navegador y selecciona instalar.
+
 ## Despliegue en GitHub Pages
 
 1. Sube el contenido del ZIP (`readytron-github-pages-fixed.zip`) a la rama principal de tu repositorio (por ejemplo, `main`).
