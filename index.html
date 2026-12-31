@@ -159,20 +159,36 @@
     .hero p { margin: 0 0 20px; color: var(--muted); font-size: 0.95rem; }
 
     .search-box {
-      display: grid;
-      grid-template-columns: 155px minmax(0, 1fr) auto;
+      display: flex;
+      align-items: stretch;
       gap: 8px;
       width: 100%;
     }
-    .search-box > * {
+    .search-box select {
+      flex: 0 0 155px;
       min-width: 0;
-      width: 100%;
+      padding: 13px 14px;
+      border-radius: var(--radius);
+    }
+    .search-box input {
+      flex: 1 1 0;
+      min-width: 0;
+      width: auto;
+      padding: 13px 14px;
+      border-radius: var(--radius);
+    }
+    .search-box button {
+      flex: 0 0 auto;
+      padding: 13px 20px;
+      border-radius: var(--radius);
+      white-space: nowrap;
     }
     @media (max-width: 560px) {
-      .search-box { grid-template-columns: 1fr; }
+      .search-box { flex-direction: column; }
+      .search-box select { flex: 0 0 auto; width: 100%; }
+      .search-box input { flex: 0 0 auto; width: 100%; }
+      .search-box button { width: 100%; }
     }
-    .search-box input, .search-box select { padding: 13px 14px; border-radius: var(--radius); }
-    .search-box button { padding: 13px 20px; border-radius: var(--radius); white-space: nowrap; }
 
     .list-header {
       display: flex;
