@@ -1,50 +1,41 @@
 # Readytron
 
-Bitácora personal en formato PWA (Progressive Web App) para registrar películas, series, documentales y libros con fecha, nota y anotaciones críticas. Diseñada para desplegarse como sitio estático en **GitHub Pages** y funcionar sin conexión.
+Bitácora personal en el navegador para registrar **películas, series, documentales y libros** con fecha, nota (0–10), breve crítica y anotaciones críticas.
 
 ## Características
+- Alta rápida y tarjetas desplegables (acordeón) con autoguardado.
+- Filtros por tipo, umbral de nota para resaltar, ordenación y búsqueda por texto.
+- Accesos directos de consulta (FilmAffinity, IMDb y JustWatch; Goodreads, Open Library y Casa del Libro para libros).
+- Soporte PWA / caché offline mediante `sw.js`.
+- Copias de seguridad en JSON desde **Crear Backup** y **Cargar Backup**.
 
-* **Registro cultural:** Guarda películas, series, documentales y libros con fecha, valoración y reseña/anotación.
-* **PWA instalable:** Incluye `manifest.webmanifest`, service worker (`sw.js`) y conjuntos de iconos adaptativos (`any` y `maskable`).
-* **Soporte offline:** Cachea los recursos principales en la primera carga para consultar la bitácora sin conexión.
-* **Identidad visual sólida:** Iconos PNG en RGB (`#0e1017` de fondo, `#4349e6` como color de tema) para evitar artefactos de transparencia en visores o pantallas de inicio.
-
-## Estructura del proyecto
-
-```text
-.
-├── index.html                  # Aplicación web principal (20.7 KB)
-├── manifest.webmanifest        # Metadatos PWA e iconos
-├── sw.js                       # Service worker con caché readytron-v1
-├── logo-r.png                  # Logotipo principal (512×512)
-└── icons/
-    ├── icon-192.png            # Icono PWA (192×192)
-    ├── icon-512.png            # Icono PWA (512×512)
-    └── icon-512-maskable.png   # Icono adaptativo con margen seguro (512×512)
-```
-
-## Instalar app en android o iOS
-1. Abre desde Chrome la url https://jvilla86.github.io/readytron
-2. Ve a opciones en tu navegador y selecciona instalar.
+## Privacidad y datos
+Todo se almacena localmente en `localStorage`. No hay servidor ni sincronización en la nube, por lo que conviene hacer backups periódicos si cambias de navegador o limpias datos del sitio.
 
 ## Despliegue en GitHub Pages
+1. Sube los archivos a la raíz del repositorio.
+2. En **Settings → Pages**, selecciona la rama y carpeta correspondientes (`/`).
 
-1. Sube el contenido del ZIP (`readytron-github-pages-fixed.zip`) a la rama principal de tu repositorio (por ejemplo, `main`).
-2. En GitHub, ve a **Settings → Pages**.
-3. Selecciona la rama y carpeta raíz (`/ (root)`) y guarda.
-4. Tras unos minutos, la app estará disponible en `https://<usuario>.github.io/<repositorio>/`.
+## Estructura
+- `index.html` — Aplicación completa (UI, estilos y lógica).
+- `manifest.webmanifest` — Metadatos de PWA.
+- `sw.js` — Service Worker para caché offline.
+- `logo-r.png` e `icons/` — Identidad visual e iconos.
+- `LICENSE` — Licencia del proyecto.
 
-## Desarrollo y pruebas en local
+## Instalar en smartphones (PWA)
 
-Como el service worker requiere un contexto seguro (`http://localhost` o `https://`), sirve la carpeta con un servidor estático:
+Puedes usar Readytron como una app en el móvil (con icono propio y caché offline):
 
-```bash
-python3 -m http.server 8080
-```
+- **Android (Chrome / Edge / Brave):**
+  1. Abre la URL de Readytron en GitHub Pages.
+  2. Toca el menú de tres puntos (`⋮`) y elige **Instalar aplicación** o **Añadir a pantalla de inicio**.
+- **iPhone / iPad (Safari):**
+  1. Abre la URL de Readytron en Safari.
+  2. Toca el botón **Compartir** y selecciona **Añadir a pantalla de inicio**.
 
-Después abre `http://localhost:8080/` en el navegador.
+> Nota: los datos se guardan en `localStorage` dentro de cada navegador/instalación, así que si quieres pasar tu bitácora del PC al móvil (o viceversa), usa **Crear Backup** y **Cargar Backup**.
 
-## Notas de mantenimiento
 
-* **Actualizar caché:** Al modificar `index.html`, estilos o iconos, incrementa `CACHE_NAME` en `sw.js` (por ejemplo, de `readytron-v1` a `readytron-v2`) para forzar la renovación de activos.
-* **Iconos:** Si sustituyes los PNG, mantén las rutas relativas (`./logo-r.png`, `./icons/icon-192.png`, `./icons/icon-512.png`, `./icons/icon-512-maskable.png`) alineadas con `manifest.webmanifest` y `sw.js`.
+## Licencia
+Distribuido bajo licencia **MIT**. Consulta el archivo [LICENSE](./LICENSE).
