@@ -1,3 +1,5 @@
+index.html
+100 %
 <!doctype html>
 <html lang="es">
 <head>
@@ -234,13 +236,49 @@
       margin-right: 10px;
     }
     .links a:hover { color: #c7cbff; text-decoration: underline; }
+  
+    dialog.rt-modal {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      max-width: min(420px, calc(100vw - 32px));
+      margin: auto;
+      color: var(--text, #f3f5fa);
+    }
+    dialog.rt-modal::backdrop {
+      background: rgba(6, 8, 13, 0.72);
+      backdrop-filter: blur(6px);
+    }
+    .rt-modal__card {
+      background: var(--surface, #151924);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .rt-modal__title {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+    .rt-modal__body {
+      margin: 0 0 18px;
+      color: var(--muted, #b4bccd);
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+    .rt-modal__actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
   </style>
 </head>
 <body>
   <main class="app">
     <button class="drawer-toggle" id="drawerToggle" aria-expanded="false">
       <span>Filtros y ajustes</span>
-      <span id="drawerSummary">Tipo: Todos · Mín: 6.5</span>
+      <span id="drawerSummary">Tipo: Todos · Mín: 5</span>
     </button>
 
     <section class="drawer-panel" id="drawerPanel">
@@ -275,8 +313,8 @@
 
       <div class="actions-row">
         <button class="btn" id="clearFiltersBtn">Borrar filtros</button>
-        <button class="btn" id="exportJsonBtn">Exportar JSON</button>
-        <button class="btn" id="importJsonBtn">Importar JSON</button>
+        <button class="btn" id="exportJsonBtn">Exportar Backup</button>
+        <button class="btn" id="importJsonBtn">Importar Backup</button>
         <input type="file" id="importFileInput" accept="application/json" hidden />
       </div>
     </section>
@@ -317,7 +355,7 @@
     };
 
     const DEFAULT_SETTINGS = {
-      minScore: 6.5,
+      minScore: 5,
       typeFilter: "all",
       sortBy: "recent"
     };
@@ -375,7 +413,40 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      render();
+  
+    function openConfirmModal({ title = "Confirmar", message, confirmText = "Eliminar" }) {
+      const dialog = document.getElementById("confirmModal");
+      const titleEl = document.getElementById("confirmTitle");
+      const msgEl = document.getElementById("confirmMessage");
+      const okBtn = document.getElementById("confirmOk");
+      const cancelBtn = document.getElementById("confirmCancel");
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      okBtn.textContent = confirmText;
+
+      return new Promise((resolve) => {
+        const cleanup = (result) => {
+          okBtn.removeEventListener("click", onOk);
+          cancelBtn.removeEventListener("click", onCancel);
+          dialog.removeEventListener("cancel", onEscape);
+          dialog.close();
+          resolve(result);
+        };
+        const onOk = () => cleanup(true);
+        const onCancel = () => cleanup(false);
+        const onEscape = (e) => {
+          e.preventDefault();
+          cleanup(false);
+        };
+        okBtn.addEventListener("click", onOk);
+        cancelBtn.addEventListener("click", onCancel);
+        dialog.addEventListener("cancel", onEscape);
+        dialog.showModal();
+      });
+    }
+
+    render();
     }
 
     function externalLinks(type, title) {
@@ -526,8 +597,16 @@
       });
 
       listEl.querySelectorAll("button[data-delete]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.items = state.items.filter(i => i.id !== btn.dataset.delete);
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.delete;
+          const item = state.items.find(i => String(i.id) === id);
+          const ok = await openConfirmModal({
+            title: "Eliminar entrada",
+            message: `¿Seguro que quieres borrar ${item ? `"${item.title}"` : "esta entrada"}?`,
+            confirmText: "Eliminar"
+          });
+          if (!ok) return;
+          state.items = state.items.filter(i => String(i.id) !== id);
           saveState();
         });
       });
@@ -540,7 +619,7 @@
 
     document.getElementById("minScoreInput").addEventListener("change", (e) => {
       const v = Number(e.target.value);
-      state.settings.minScore = Number.isNaN(v) ? 6.5 : Math.min(10, Math.max(0, v));
+      state.settings.minScore = Number.isNaN(v) ? 5 : Math.min(10, Math.max(0, v));
       saveState();
     });
 
@@ -624,5 +703,17 @@
 
     render();
   </script>
+
+  <dialog id="confirmModal" class="rt-modal" aria-labelledby="confirmTitle">
+    <form method="dialog" class="rt-modal__card">
+      <h2 id="confirmTitle" class="rt-modal__title">Confirmar eliminación</h2>
+      <p id="confirmMessage" class="rt-modal__body"></p>
+      <div class="rt-modal__actions">
+        <button type="button" id="confirmCancel" class="btn">Cancelar</button>
+        <button type="button" id="confirmOk" class="btn danger">Eliminar</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
+Mostrando index.html.
