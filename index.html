@@ -11,6 +11,7 @@
  *      |  '------------'  |    Contacto: hola@josevilla.dev
  *       '----------------'
  * =========================================================================== -->
+
 <!doctype html>
 <html lang="es">
 <head>
@@ -159,14 +160,19 @@
 
     .search-box {
       display: grid;
-      grid-template-columns: 155px 1fr auto;
+      grid-template-columns: 155px minmax(0, 1fr) auto;
       gap: 8px;
+      width: 100%;
+    }
+    .search-box > * {
+      min-width: 0;
+      width: 100%;
     }
     @media (max-width: 560px) {
       .search-box { grid-template-columns: 1fr; }
     }
     .search-box input, .search-box select { padding: 13px 14px; border-radius: var(--radius); }
-    .search-box button { padding: 13px 20px; border-radius: var(--radius); }
+    .search-box button { padding: 13px 20px; border-radius: var(--radius); white-space: nowrap; }
 
     .list-header {
       display: flex;
@@ -352,13 +358,13 @@
         </label>
         <label class="field">
           Buscar en notas
-          <input type="text" id="filterInput" placeholder="🔎 Título, crítica, fecha..." />
+          <input type="text" id="filterInput" placeholder="Título, crítica, fecha..." />
         </label>
       </div>
 
       <div class="actions-row">
         <button class="btn" id="clearFiltersBtn">Borrar filtros</button>
-        <button class="btn" id="exportJsonBtn">Hacer Backup</button>
+        <button class="btn" id="exportJsonBtn">Crear Backup</button>
         <button class="btn" id="importJsonBtn">Cargar Backup</button>
         <input type="file" id="importFileInput" accept="application/json" hidden />
       </div>
